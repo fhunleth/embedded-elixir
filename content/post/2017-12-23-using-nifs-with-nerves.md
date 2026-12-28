@@ -23,7 +23,7 @@ I would like to preface this by saying a NIF will not always be the solution for
 you. The documentation explains this: "NIFs are most suitable for synchronous functions".
 The other scary thing about NIFs is that
 
-> > >
+>>>
 
 Since a NIF library is dynamically linked into the emulator process,
 this is the fastest way of calling C-code from Erlang
@@ -32,7 +32,7 @@ Calling NIFs requires no context switches.
 But it is also the least safe,
 because a crash in a NIF brings the emulator down too.
 
-> > >
+>>>
 
 To simplify - a segfault in the code you are calling will result
 in the Erlang virtual machine crashing. This crash usually falls out of the scope
@@ -43,8 +43,8 @@ a little complex and long winded because I pulled it out of a real world project
 but I think it is simple enough to follow.
 
 Say we want a data structure that does
-something on in a repeating manor. So do _*something*_ every _*number*_ of _*units*_
-starting on _*datetime*_ ending on _*datetime*_. It turns out generating a list
+something on in a repeating manor. So do *_something_* every *_number_* of *_units_*
+starting on *_datetime_* ending on *_datetime_*. It turns out generating a list
 of events in this manor can be pretty taxing. Let's get started.
 
 First we create a new Nerves app like normal:

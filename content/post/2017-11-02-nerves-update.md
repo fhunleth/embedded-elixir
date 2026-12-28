@@ -12,6 +12,7 @@ Wondering what's happening on the Nerves project? You're not alone. We're planni
 Before the updates, I'd like to thank our [Open Collective backers][oc-nerves], [Le Tote][Le Tote] and [FarmBot][FarmBot], since they're majorly helping all of us make this project sustainable for the long term.
 
 Alright, here are the highlights:
+
 <!--more-->
 
 1. We integrated a Buildroot update that addressed the [KRACK][KRACK] and a few other security vulnerabilities into [nerves_system_br v0.14.1][nerves_system_br] and released updates to the official systems.
