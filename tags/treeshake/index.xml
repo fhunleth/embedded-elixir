@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Treeshake on Embedded Elixir</title>
+		<link>https://embedded-elixir.com/tags/treeshake/</link>
+		<description>Recent content in Treeshake on Embedded Elixir</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://embedded-elixir.com/tags/treeshake/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Trimming Elixir firmware images</title>
+				<link>https://embedded-elixir.com/post/2026-12-28-treeshaker/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://embedded-elixir.com/post/2026-12-28-treeshaker/</guid>
+				<description>&lt;p&gt;Nerves has a couple of new tools for reducing firmware size. This post talks&#xA;about both.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

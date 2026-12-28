@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+  --purple-brand: #35204f;
+  --purple-on-brand: #fff;
+  --purple-on-brand-hover: #e3ceff;
+  --purple-page: light-dark(#fff, #21152f);
+  --purple-text: light-dark(#322342, #fff);
+  --purple-muted: light-dark(#665572, #d5c6e2);
+  --purple-link: light-dark(#633499, #dcbaff);
+  --purple-link-hover: light-dark(#48206e, #f0deff);
+  --purple-surface: light-dark(#f5eefb, #30213f);
+  --purple-border: light-dark(#dcd0e7, #604c73);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Match the specificity of Beautiful Hugo's automatic dark-mode rules. */
+:root:root {
+  body {
+    background-color: var(--purple-page);
+    color: var(--purple-text);
+  }
+
+  a,
+  p a,
+  .post-preview a,
+  .blog-tags a,
+  .accordion .btn-link {
+    color: var(--purple-link);
+  }
+
+  .post-preview a:is(:hover, :focus-visible),
+  .blog-tags a:is(:hover, :focus-visible),
+  a:is(:hover, :focus-visible),
+  .accordion .btn-link:is(:hover, :focus-visible) {
+    color: var(--purple-link-hover);
+  }
+
+  .post-meta,
+  .page-meta,
+  .caption,
+  blockquote {
+    color: var(--purple-muted);
+  }
+
+  blockquote,
+  .post-preview,
+  table tr,
+  table :is(th, td) {
+    border-color: var(--purple-border);
+  }
+
+  .navbar-custom,
+  .navbar-custom .dropdown-menu,
+  footer {
+    background-color: var(--purple-brand);
+    border-color: var(--purple-border);
+    color: var(--purple-on-brand);
+  }
+
+  footer {
+    --bs-secondary-color: var(--purple-on-brand-hover);
+    --fa-inverse: var(--purple-brand);
+  }
+
+  .navbar-custom .navbar-brand,
+  .navbar-custom .nav-link,
+  .navbar-custom .dropdown-item,
+  .navbar-custom .navbar-toggler,
+  footer a {
+    color: var(--purple-on-brand);
+  }
+
+  .navbar-custom :is(.navbar-brand, .nav-link, .dropdown-item, .theme-toggle):is(:hover, :focus),
+  footer a:is(:hover, :focus) {
+    color: var(--purple-on-brand-hover);
+  }
+
+  .navbar-custom .dropdown-item:is(:hover, :focus, :active, .active) {
+    background-color: #4d3268;
+  }
+
+  .navbar-custom .theme-toggle:focus {
+    outline-color: var(--purple-on-brand-hover);
+  }
+
+  .navbar-custom .navbar-toggler-icon {
+    filter: invert(1);
+  }
+
+  .post-pager li a,
+  .content-section,
+  table tr:nth-child(2n),
+  .blog-tags a:is(:hover, :focus-visible),
+  :not(pre) > code {
+    background-color: var(--purple-surface);
+    color: var(--purple-text);
+  }
+
+  .post-pager li a,
+  .accordion .card,
+  .accordion .card-header {
+    border-color: var(--purple-border);
+  }
+
+  .post-pager li a:is(:hover, :focus) {
+    background-color: var(--purple-brand);
+    border-color: var(--purple-brand);
+    color: var(--purple-on-brand);
+  }
+
+  .accordion .badge {
+    --bs-secondary-rgb: 53, 32, 79;
+  }
+
+  table tr,
+  .accordion .card,
+  .accordion .list-group-item {
+    background-color: var(--purple-page);
+  }
+
+  .accordion .card-header {
+    background-color: var(--purple-surface);
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Firmware on Embedded Elixir</title>
+		<link>https://embedded-elixir.com/tags/firmware/</link>
+		<description>Recent content in Firmware on Embedded Elixir</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 17 Feb 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://embedded-elixir.com/tags/firmware/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Automatic Firmware Revert on Raspberry Pi 2.0 Systems</title>
+				<link>https://embedded-elixir.com/post/2026-02-17-raspberry-pi-2-0-0-automatic-firmware-revert/</link>
+				<pubDate>Tue, 17 Feb 2026 00:00:00 +0000</pubDate>
+				<guid>https://embedded-elixir.com/post/2026-02-17-raspberry-pi-2-0-0-automatic-firmware-revert/</guid>
+				<description>&lt;p&gt;Raspberry Pi 2.0 Nerves systems are now available that add support for&#xA;automatically rolling back over-the-air firmware updates that fail to boot.&#xA;This post provides the highlights of what changed,&#xA;why it matters, and how to verify that your devices can recover from failed&#xA;updates.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
