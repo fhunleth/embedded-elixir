@@ -84,8 +84,10 @@ Upcoming Nerves talks and training:
 - Customize your Car: An Adventure in Using Elixir and Nerves to Hack Your
   Vehicle's Electronics Network - Brian Wankel
 - Nerves Training w/ Greg Mefford - Come build your own Nerves-based,
-  WiFi-enabled camera based on the Raspberry Pi Zero W. There's still space left,
-  but registration will close around the end of January, so don't delay if you're
+  WiFi-enabled camera based on the Raspberry Pi Zero W. There's still space
+  left,
+  but registration will close around the end of January, so don't delay if
+  you're
   planning to sign up!
 
 [ElixirConfEU 2018][ElixirConfEU] - Warsaw, April 18th, 2018

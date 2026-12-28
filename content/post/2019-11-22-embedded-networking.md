@@ -108,7 +108,8 @@ end
 ```
 
 And if you need to support a new interface, just implement the
-`VintageNet.Technology` behaviour and drop it right in with the rest. Check out the
+`VintageNet.Technology` behaviour and drop it right in with the rest. Check out
+the
 [`VintageNet.Technology`
 documentation](https://hexdocs.pm/vintage_net/VintageNet.Technology.html#content)
 for more info.
@@ -177,7 +178,8 @@ encrypted PSK so its there when needed, like during manufacturing.
 Or, you can disable it entirely to prevent persistence cause you don't need it.
 `VintageNet` has your back.
 
-[Persistence docs](https://hexdocs.pm/vintage_net/readme.html#persistence) is the place
+[Persistence docs](https://hexdocs.pm/vintage_net/readme.html#persistence) is
+the place
 to be for this.
 
 ## Access-Point Mode Support

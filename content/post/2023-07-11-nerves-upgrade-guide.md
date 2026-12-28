@@ -55,7 +55,8 @@ As an example, if your target device is [Raspberry Pi 4]:
 
 ### mix.exs
 
-The Nerves project is spread over many packages in order to focus on a limited scope per concern.
+The Nerves project is spread over many packages in order to focus on a limited
+scope per concern.
 You can find them in the list of dependencies in your `mix.exs`.
 
 ```elixir
@@ -183,7 +184,8 @@ https://github.com/nerves-project/nerves_bootstrap/pull/273/files
 
 ## Delete old artifacts optionally
 
-This is totally optional but it is a good opportunity to delete downloaded artifacts for the versions you no longer use.
+This is totally optional but it is a good opportunity to delete downloaded
+artifacts for the versions you no longer use.
 
 Nerves automatically fetches the System and Toolchain from one of the cache
 mirrors. These artifacts are cached locally in `~/.nerves/artifacts` so they
@@ -198,7 +200,8 @@ Nerves strives to be an open and community-driven project. The Nerves core team
 is curious about how others are building with Nerves and want to highlight
 others contributions whenever possible.
 
-If you need any help or you are willing to help others, we have [Nerves community](https://nerves-project.org/community).
+If you need any help or you are willing to help others, we have
+[Nerves community](https://nerves-project.org/community).
 
 Also if you find any problems, please try sending Github issues and Pull
 Requests to [Nerves Project repositories](https://github.com/nerves-project).

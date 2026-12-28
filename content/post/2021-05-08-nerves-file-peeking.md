@@ -15,7 +15,8 @@ how using SSH.
 ## Setup SSH
 
 The most common way to interface remotely with your Nerves filesystem is via SSH
-(or [Secure Shell Protocol](https://en.wikipedia.org/wiki/Secure_Shell_Protocol)).
+(or
+[Secure Shell Protocol](https://en.wikipedia.org/wiki/Secure_Shell_Protocol)).
 In fact, every method in this article is based on SSH in one way or another to
 get that initial access to device and present the filesystem differently. So
 first things first, you need to ensure you have SSH enabled on device and the

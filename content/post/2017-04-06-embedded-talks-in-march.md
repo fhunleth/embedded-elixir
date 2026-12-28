@@ -8,8 +8,10 @@ tags: ["conferences", "talks"]
 ---
 
 March was quite a month for talks starting with
-[ElixirDaze](http://elixirdaze.com/) in Florida, going to [Erlang and Elixir Factory](http://www.erlangelixir.com/) in
-San Francisco, and ending at the [Lviv Ruby Meetup](https://www.meetup.com/ruby-lviv/) in Ukraine.
+[ElixirDaze](http://elixirdaze.com/) in Florida, going to
+[Erlang and Elixir Factory](http://www.erlangelixir.com/) in
+San Francisco, and ending at the
+[Lviv Ruby Meetup](https://www.meetup.com/ruby-lviv/) in Ukraine.
 
 Here's a list of embedded Elixir and Erlang related ones that we found:
 

@@ -24,18 +24,21 @@ it's own controller and has its own message system.
 
 One day I leaned back to take a break from work, looked over at my [Uplift Desk
 Advanced Digital Memory Keypad](https://www.upliftdesk.com/advanced-digital-memory-keypad/)
-for my sit/stand desk and it hit me - _"I bet I could control that with nerves..."_
+for my sit/stand desk and it hit me - _"I bet I could control that with
+nerves..."_
 🤔
 
 And thus this project was born (albeit useless as it is...)
 
 ## Interfacing with the desk
 
-Mine is a 2-leg model from Uplift Desk which has their standard [Smart Control Box]
+Mine is a 2-leg model from Uplift Desk which has their standard [Smart Control
+Box]
 (https://www.upliftdesk.com/desk-control-box-for-2-leg-3-leg-or-4-leg-desks/).
 The description states it _"Houses the 'brain' of your UPLIFT Desk"_ along with
 other settings like motor speed, min/max heights, and saved height memory. Which
-is great because that means the [Advanced Digital Memory Keypad](https://www.upliftdesk.com/advanced-digital-memory-keypad/)
+is great because that means the
+[Advanced Digital Memory Keypad](https://www.upliftdesk.com/advanced-digital-memory-keypad/)
 is essentially just a simple microcontroller receiving and sending messages with
 "the brain", so we can intercept there with the nerves controller.
 
@@ -54,7 +57,8 @@ controller, so I skipped those for now. Here's the final pinout I came up with:
 
 ![desk_keypad_pinout](/images/2019-01-18/desk_keypad_pinout.png)
 
-Moving the desk is simply just connecting the yellow or green wire to GND. So that
+Moving the desk is simply just connecting the yellow or green wire to GND. So
+that
 can be easily done by toggling a GPIO pin between _HIGH (1)_ and _LOW (0)_ using
 [Circuits.GPIO](https://github.com/elixir-circuits/circuits_gpio).
 
@@ -120,12 +124,17 @@ This exploded with messages!
 ...# repeated x100
 ```
 
-It was a bit overwhelming and confusing. There were hundreds of messages for just
+It was a bit overwhelming and confusing. There were hundreds of messages for
+just
 simple movements and I was having trouble finding a pattern. I ended up pinging
-the always helpful folks in the [Nerves slack channel](https://elixir-lang.slack.com/messages/C0AB4A879/)
-which ultimately advised me to get a logic analyzer to look at the messages (the [Nerves Forum](https://elixirforum.com/c/nerves-forum)
-is also a great place to get help). Specifically, I got the one from [Saleae](https://www.saleae.com).
-Once that was wired up, I still got the same binary messages, in groups of 4 bytes.
+the always helpful folks in the
+[Nerves slack channel](https://elixir-lang.slack.com/messages/C0AB4A879/)
+which ultimately advised me to get a logic analyzer to look at the messages (the
+[Nerves Forum](https://elixirforum.com/c/nerves-forum)
+is also a great place to get help). Specifically, I got the one from
+[Saleae](https://www.saleae.com).
+Once that was wired up, I still got the same binary messages, in groups of 4
+bytes.
 
 ```text
 1, 1, 0, 253
@@ -135,8 +144,10 @@ Once that was wired up, I still got the same binary messages, in groups of 4 byt
 1, 1, 1, 0
 ```
 
-Then it clicked: Serial data can be framed differently. _And_ `Circuits.UART` can
-handle framing. _And_ there is a [Circuits.UART.Framing.FourByte](https://github.com/elixir-circuits/circuits_uart/blob/master/lib/uart/framing/fourbyte.ex)
+Then it clicked: Serial data can be framed differently. _And_ `Circuits.UART`
+can
+handle framing. _And_ there is a
+[Circuits.UART.Framing.FourByte](https://github.com/elixir-circuits/circuits_uart/blob/master/lib/uart/framing/fourbyte.ex)
 module to handle this exact case. So really, I didn't need a full blown logic
 analyzer 🤦‍♂. Next time I'll need it 😉...
 
@@ -145,17 +156,23 @@ you the trouble. It's actually a lot simpler than I thought...
 
 ![desk_bytes_breakdown](/images/2019-01-18/desk_bytes_breakdown.png)
 
-The height is the result of `Base height indicator + Current Height` and converting
-to a number with 1 decimal place. So this heigh would be `0 + 255 = 25.5 inches`.
-My desk can go up to 50.0 inches in height, but the largest decimal number you can
+The height is the result of `Base height indicator + Current Height` and
+converting
+to a number with 1 decimal place. So this heigh would be
+`0 + 255 = 25.5 inches`.
+My desk can go up to 50.0 inches in height, but the largest decimal number you
+can
 represent in 8 bits is 255. Thats where the `Base Height Indicator` comes in. If
 that is `1`, then the base height is `256` (or `255 + 1`).
 
-In fact, this concept is called [endianness](https://en.wikipedia.org/wiki/Endianness)
+In fact, this concept is called
+[endianness](https://en.wikipedia.org/wiki/Endianness)
 which describes the order bytes are arranged into large numerical values when
-transmitted. Specifically, this is [big-endian](https://en.wikipedia.org/wiki/Endianness#Big-endian)
+transmitted. Specifically, this is
+[big-endian](https://en.wikipedia.org/wiki/Endianness#Big-endian)
 since the most significant byte is at the end of the address. (Big thanks to
-[Frank Hunleth](https://twitter.com/fhunleth?lang=en) for [pointing out this TIL gem](https://github.com/fhunleth/embedded-elixir/pull/23#issuecomment-455712932))
+[Frank Hunleth](https://twitter.com/fhunleth?lang=en) for
+[pointing out this TIL gem](https://github.com/fhunleth/embedded-elixir/pull/23#issuecomment-455712932))
 
 With this, we can now easily calculate height from the messages like so:
 

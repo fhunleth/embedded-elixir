@@ -38,6 +38,7 @@ version get updated as well. Unfortunately, the Linux kernel version is stored
 in the system's `nerves_defconfig`. We update the official systems, but if you
 have a custom system, you'll need to do it yourself when you update. You can
 do this by rebasing your system on top of the latest official one or by using
-using a merge tool (like [meld](http://meldmerge.org/)) to manually compare files.
+using a merge tool (like [meld](http://meldmerge.org/)) to manually compare
+files.
 The important one is the Linux commit SHA in your `nerves_defconfig`. You may
 be interested in other changes as well.

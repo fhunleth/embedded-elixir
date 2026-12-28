@@ -139,7 +139,8 @@ At the console we have to perform one setup command:
 iex> File.write!("/proc/sys/kernel/core_pattern", "/data/core-%e-%p-%h")
 ```
 
-This instructs Linux to put the core dump in `/data` using that pattern provided.
+This instructs Linux to put the core dump in `/data` using that pattern
+provided.
 
 Finally, we can execute our example program:
 

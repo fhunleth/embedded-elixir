@@ -16,7 +16,8 @@ options:
 
 <!--more-->
 
-- Key-Value storage such as the ever popular [Persistant Storage](https://github.com/cellulose/persistent_storage)
+- Key-Value storage such as the ever popular
+  [Persistant Storage](https://github.com/cellulose/persistent_storage)
   - PROS: Super easy setup. Simple API.
   - CONS: May be too simple. No migrations, File size may be an issue.
 

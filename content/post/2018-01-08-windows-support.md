@@ -118,7 +118,8 @@ environment close to WSL. The CROPS project has step-by-step
 The above link will get you going with a "Base" Ubuntu 16 image. We still need
 to create a dockerfile that has Elixir + Nerves dependencies.
 
-First we will need to create a file named "Dockerfile" with the following contents:
+First we will need to create a file named "Dockerfile" with the following
+contents:
 
 ```docker
 FROM crops/poky
@@ -195,13 +196,19 @@ docker run --rm -it --hostname docker -p 4000:4000 -p 9100-9109:9100-9109 -v myh
 
 Docker commands are very verbose. Here is a quick breakdown:
 
-- "run" a new container interactively (-it) from `nerves_developer` image and delete it (--rm) when done
-- Set the host name of the container to "docker" (--hostname docker). This comes into play when doing distributed Erlang stuff
-- Expose the ports (-p) 4000, 9100-9109. 4000 is the default for Phoenix, and 910x is for Distributed Erlang
-- Mount volumes (-v). Docker containers do not save state, so to make directories permanent we have to mount them as a "volume".
-- The CROPS scripts expect a workdir to be specifed. We use their convention and chose /workdir
+- "run" a new container interactively (-it) from `nerves_developer` image and
+  delete it (--rm) when done
+- Set the host name of the container to "docker" (--hostname docker). This comes
+  into play when doing distributed Erlang stuff
+- Expose the ports (-p) 4000, 9100-9109. 4000 is the default for Phoenix, and
+  910x is for Distributed Erlang
+- Mount volumes (-v). Docker containers do not save state, so to make
+  directories permanent we have to mount them as a "volume".
+- The CROPS scripts expect a workdir to be specifed. We use their convention and
+  chose /workdir
 
-Finally, to access files from Windows programs, mount /workdir as a network drive
+Finally, to access files from Windows programs, mount /workdir as a network
+drive
 
 ```bat
 net use a: \\192.168.99.100\workdir

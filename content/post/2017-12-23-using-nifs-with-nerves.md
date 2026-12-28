@@ -11,7 +11,8 @@ While working on a Nerves project, you will likely do most hard work in the
 are ready, you simply deploy your known working firmware to your embedded
 devices. This however can lead to a situation where the code runs really well
 on your i7 powered beast computer, but when deployed on a less
-powerful Raspberry Pi 0, for example. Nothing will be broken, but things are just
+powerful Raspberry Pi 0, for example. Nothing will be broken, but things are
+just
 _too_ slow. There are a number of solutions to this problem and in this post,
 I will walk you through a simplified real world example of one possible solution
 of using an [Erlang NIF](http://erlang.org/doc/tutorial/nif.html) to speed
@@ -20,7 +21,8 @@ up one particular functionality.
 <!--more-->
 
 I would like to preface this by saying a NIF will not always be the solution for
-you. The documentation explains this: "NIFs are most suitable for synchronous functions".
+you. The documentation explains this: "NIFs are most suitable for synchronous
+functions".
 The other scary thing about NIFs is that
 
 >>>
@@ -35,15 +37,18 @@ because a crash in a NIF brings the emulator down too.
 >>>
 
 To simplify - a segfault in the code you are calling will result
-in the Erlang virtual machine crashing. This crash usually falls out of the scope
+in the Erlang virtual machine crashing. This crash usually falls out of the
+scope
 of the `let it crash` mantra. Nerves will reboot your device when this happens.
 
 Now lets get started with that example. Full disclaimer: This example might get
-a little complex and long winded because I pulled it out of a real world project,
+a little complex and long winded because I pulled it out of a real world
+project,
 but I think it is simple enough to follow.
 
 Say we want a data structure that does
-something on in a repeating manor. So do *_something_* every *_number_* of *_units_*
+something on in a repeating manor. So do *_something_* every *_number_* of
+*_units_*
 starting on *_datetime_* ending on *_datetime_*. It turns out generating a list
 of events in this manor can be pretty taxing. Let's get started.
 
@@ -54,8 +59,10 @@ mix nerves.new hello_calendar
 ```
 
 Now in a real project we would likely want to store these `Calendar`s inside a
-database of some sort. We won't cover that here, but if you're interested in that,
-check out [this](http://embedded-elixir.com/post/2017-09-22-using-ecto-and-sqlite3-with-nerves/)
+database of some sort. We won't cover that here, but if you're interested in
+that,
+check out
+[this](http://embedded-elixir.com/post/2017-09-22-using-ecto-and-sqlite3-with-nerves/)
 post.
 
 Make a new file `lib/hello_calendar/calendar.ex`:
@@ -133,9 +140,11 @@ defp time_unit_to_seconds("yearly"), do: 60 * 60 * 24 * 365
 ```
 
 Now that was a mouthful, but we are mostly interested in `do_build_calendar/5`.
-First we build a `grace_period` by subtracting one minute from `now`. Then we build a `Range`
+First we build a `grace_period` by subtracting one minute from `now`. Then we
+build a `Range`
 from the `start_time` to the `end_time`, and take the number of steps. Then we
-filter out every event that isn't after our grace period. Then we grab 60 of those
+filter out every event that isn't after our grace period. Then we grab 60 of
+those
 events, and round down to the nearest minute.
 
 Now we can test it out:
@@ -159,11 +168,13 @@ HelloCalendar.Calendar.new(start_time, %{end_time | year: end_time.year + 5}, 1,
 ```
 
 That takes signifigantly longer, because it still needs to enumerate over every
-time before our `gracec_period` here: `|> Enum.filter(&Kernel.>(&1, grace_period_cutoff_seconds))`
+time before our `gracec_period` here:
+`|> Enum.filter(&Kernel.>(&1, grace_period_cutoff_seconds))`
 
 So let's get into the fun NIF stuff.
 
-First we need to setup our `make` environment. We add a dependency to the `mix.exs`:
+First we need to setup our `make` environment. We add a dependency to the
+`mix.exs`:
 
 ```elixir
 def project do
@@ -256,8 +267,10 @@ Now, you can do either `mix compile` or `make` to generate your new NIF.
 You should have a file called `make_calendar.so` in your `priv` directory. Lets
 walk thru that file really quickly, starting from the bottom.
 
-`ERL_NIF_INIT(Elixir.HelloCalendar.Calendar, nif_funcs, NULL,NULL,NULL,NULL)` Tells
-the NIF what the module name is, the functions to be exported, and then there are
+`ERL_NIF_INIT(Elixir.HelloCalendar.Calendar, nif_funcs, NULL,NULL,NULL,NULL)`
+Tells
+the NIF what the module name is, the functions to be exported, and then there
+are
 arguments for `on_load`, `on_reload`, `on_unload`, and `on_upgrade`. We won't be
 using those today.
 
@@ -295,10 +308,13 @@ This is our actual function. The last part is to wire it up in Elixir. Open up
 ```
 
 Now lets walk through that.
-`@on_load :load_nif` is a compiler attribute that tells Elixir/Erlang to do something when
+`@on_load :load_nif` is a compiler attribute that tells Elixir/Erlang to do
+something when
 the module is loaded. In this case we want to load a NIF.
-If the NIF loading fails, we want to fallback to the default implementation. This
-is required in Nerves, since when running `mix firmware`, the Elixir compiler `load`s
+If the NIF loading fails, we want to fallback to the default implementation.
+This
+is required in Nerves, since when running `mix firmware`, the Elixir compiler
+`load`s
 your code, which will load the NIF.
 
 Now if we run the `iex` tests from above:
@@ -322,7 +338,8 @@ iex(4)> HelloCalendar.Calendar.new(start_time, %{end_time | year: end_time.year 
 ```
 
 Now we get `{:error, :not_implemented}` as a return from our `do_build_calendar`
-function. Obviously this is an error, but it didn't use the old Elixir implementation.
+function. Obviously this is an error, but it didn't use the old Elixir
+implementation.
 
 Lets finish up the C version of that function:
 
@@ -392,7 +409,8 @@ enif_get_long(env, argv[4], &frequencySeconds);
 ```
 
 `argv[]` is an array passed in as the arguments to our function.
-We know the first 3 are `long`s so we use the `enif_get_long` function to get them.
+We know the first 3 are `long`s so we use the `enif_get_long` function to get
+them.
 `repeat` is an integer so we do `enif_get_int` to get it. Those functions pass
 the address of the variables you wish to populate. (`&`).
 
@@ -422,7 +440,8 @@ for(j = 0, i = startTimeSeconds; (i < endTimeSeconds) && (j < MAX_GENERATED); i 
 }
 ```
 
-Build an array, and fill it with zeroes, then populate it with up to `MAX_GENERATED`
+Build an array, and fill it with zeroes, then populate it with up to
+`MAX_GENERATED`
 events.
 
 ```c
@@ -438,7 +457,8 @@ for(j=0; j<i ; j++)
 build the `list` of items to return to Erlang/Elixir. and finally
 `return enif_make_list_from_array(env, retArr,  i);`
 
-Now if we run our examples again, they will be almost instant on our host machine.
+Now if we run our examples again, they will be almost instant on our host
+machine.
 You can deploy to a nerves device now, and it should be still quite fast.
 
 ```sh
@@ -452,4 +472,5 @@ hello_calendar/_build/rpi0/dev/lib/hello_calendar/priv/build_calendar.so: wrong 
 This is happening because the Elixir compiler is trying to load your Nerves
 crosscompiled NIF. You can safely ignore or disable this message.
 
-All the code for this project is on Github [here](https://github.com/ConnorRigby/hello_calendar)
+All the code for this project is on Github
+[here](https://github.com/ConnorRigby/hello_calendar)
