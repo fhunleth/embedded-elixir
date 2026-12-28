@@ -1,0 +1,14 @@
+{
+  "includes": ["content/post/**/*.md"],
+  "markdown": {
+    "lineWidth": 80,
+    "textWrap": "maintainAndWrap",
+    "wrapCodeSpans": false,
+    "frontMatter.skipFormat": true,
+    "codeBlock.skipFormat": true,
+    "codeBlock.preserveIndentation": true,
+    "codeBlock.preserveBlankLines": true,
+    "html.skipFormat": true
+  },
+  "plugins": ["https://plugins.dprint.dev/markdown-0.31.1.wasm"]
+}
