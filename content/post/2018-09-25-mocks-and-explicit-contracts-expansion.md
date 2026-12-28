@@ -32,7 +32,7 @@ José's post above had a small example on how one would
 
 Imagine you want to do a simple task: turn a light on. An Elixir application
 that can accomplish this is
-[ElixirALE](https://github.com/fhunleth/elixir_ale).  It has a simple API.
+[ElixirALE](https://github.com/fhunleth/elixir_ale). It has a simple API.
 Eventually you will do something like:
 
 ```elixir
@@ -42,7 +42,7 @@ Eventually you will do something like:
 :ok = GPIO.write(pid, 1)
 ```
 
-And all is great. But you want to do your development on your PC right?  Well
+And all is great. But you want to do your development on your PC right? Well
 the light isn't connected to your PC at all? One common practice as José points
 out is to `mock` (the verb!) the GPIO GenServer.
 
@@ -199,7 +199,7 @@ end
 ```
 
 This means the `MyApp.ElixirAleLightImpl` module will give compiler warnings or
-even errors when compiling on the `host` environment.  What I like to do to
+even errors when compiling on the `host` environment. What I like to do to
 solve this is create a directory called `platform` or similar in the root of my
 `mix.exs` and tweak the `elixirc_paths` option.
 

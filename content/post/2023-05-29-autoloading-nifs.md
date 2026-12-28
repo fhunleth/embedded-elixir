@@ -79,10 +79,10 @@ With this change, if the NIF crashes on load and you need to debug, its easier
 to get the function call out of the boot or initialization path so that there's
 an IEx prompt. Even though the call still crashes, more options are available:
 
-* Uploading new firmware over the network rather than replacing MicroSD cards
-* Uploading (like via `sftp`) test shared libraries to `/data` and loading those
+- Uploading new firmware over the network rather than replacing MicroSD cards
+- Uploading (like via `sftp`) test shared libraries to `/data` and loading those
   instead. See `:code.delete/1` and `:code.purge/1` for unloading the NIF.
-* Enabling more logging and sending it to a console port
+- Enabling more logging and sending it to a console port
 
 One small side effect of delaying loading the NIF until use is that it might
 reduce boot time slightly. Loading NIFs is generally pretty quick, but if boot

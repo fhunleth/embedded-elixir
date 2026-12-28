@@ -83,13 +83,13 @@ Initially, I connected the `Tx`(white) and `Rx`(brown) wires to my computer via
 [USB to TTL serial cable](https://www.adafruit.com/product/954) I had around and
 used `screen` in my terminal to see what these messages would even look like.
 It was just jibberish and repeating characters, but at least there were
-messages!  I tried lots of different baud rates thinking maybe thats was causing
+messages! I tried lots of different baud rates thinking maybe thats was causing
 the garbled mess, but I'm not really proficient with `screen` and serial
 communication so I gave up there.
 
 Instead I decided to connect the wires to the corresponding UART pins on my rpi3
 and used yet another fancy library,
-[Circuits.UART](https://github.com/elixir-circuits/circuits_gpio).  From there,
+[Circuits.UART](https://github.com/elixir-circuits/circuits_gpio). From there,
 I could open UART port and see if I get better messages there.
 
 ```elixir
@@ -231,7 +231,7 @@ a website that my controller reports to anytime there is a height change. The
 site uses [Phoenix](https://phoenixframework.org) to handle websocket
 connections with the controller and browser sessions, and
 [Drab](https://github.com/grych/drab) to update the view in real time on the
-backend when the socket reports height change.  You can see the reporting code
+backend when the socket reports height change. You can see the reporting code
 at
 [here](https://github.com/jjcarstens/desk/blob/master/controller/lib/controller/reporter.ex).
 
@@ -262,4 +262,3 @@ where we basically just talk about random hardware projects we're all working on
 and pass around ideas.
 
 Until then... 🎉 🍹 🌴 👋
-

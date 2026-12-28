@@ -49,7 +49,7 @@ git am path_to_existing/*.patch
 ```
 
 It's possible that some of the existing patches are not in `git` format and you
-get an error.  When that happens, I manually apply the patch with the `patch`
+get an error. When that happens, I manually apply the patch with the `patch`
 command. This looks like `patch -p1 < path_to_existing/thing.patch`. It can
 become tedious. Be sure to `git add` and `git commit` after applying each patch
 so that the order is preserved. This also will have the effect of turning
@@ -69,8 +69,8 @@ Now it's time to create the patches. Run the following:
 git format-patch -N <starting tag>
 ```
 
-You should get a set of numbered `.patch` files.  Copy these over to wherever
+You should get a set of numbered `.patch` files. Copy these over to wherever
 patches are stored. You may need to clean up the destination patch directory
-since patch numbers could move around or commit titles change.  One final note:
+since patch numbers could move around or commit titles change. One final note:
 the `-N` keeps `git` from adding `[PATCH n/m]` to your patches. This will reduce
 changes between patch files when you add a patch in the future.

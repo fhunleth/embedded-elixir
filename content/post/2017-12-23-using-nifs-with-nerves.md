@@ -5,6 +5,7 @@ author: Connor Rigby
 draft: false
 tags: ["nerves", "nif", "c"]
 ---
+
 While working on a Nerves project, you will likely do most hard work in the
 `host` environment. This means you get to develop features quickly, and when
 are ready, you simply deploy your known working firmware to your embedded
@@ -22,14 +23,16 @@ I would like to preface this by saying a NIF will not always be the solution for
 you. The documentation explains this: "NIFs are most suitable for synchronous functions".
 The other scary thing about NIFs is that
 
->>>
+> > >
+
 Since a NIF library is dynamically linked into the emulator process,
 this is the fastest way of calling C-code from Erlang
 (alongside port drivers).
 Calling NIFs requires no context switches.
 But it is also the least safe,
 because a crash in a NIF brings the emulator down too.
->>>
+
+> > >
 
 To simplify - a segfault in the code you are calling will result
 in the Erlang virtual machine crashing. This crash usually falls out of the scope

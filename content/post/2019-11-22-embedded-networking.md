@@ -25,7 +25,7 @@ built it:
 
 > `VintageNet` takes a different approach to networking from `nerves_network`.
 > It takes human-readable network configuration descriptions and transforms them
-> into low level commands to run, supervisors to start, and routes to add.  It
+> into low level commands to run, supervisors to start, and routes to add. It
 > supports calling traditional Linux utilities like `ip` and `udhcpc` to
 > configure networks. This can be a timesaver for migrating complicated, but
 > known working Linux setups to Nerves. Linux daemons are supervised by
@@ -36,7 +36,7 @@ built it:
 > Another important difference from `nerves_network` is that `VintageNet`
 > doesn't attempt to make incremental modifications to configurations. It
 > completely tears down an interface's connection and then brings up new
-> configurations in a fresh state.  Network reconfiguration is assumed to be an
+> configurations in a fresh state. Network reconfiguration is assumed to be an
 > infrequent event so while this causes hiccups in network connectivity, it
 > removes the complicated state machine code that made `nerves_network` hard to
 > maintain and extend.
@@ -63,13 +63,13 @@ This isn't going to be an exhaustive list but will hopefully shed light on being
 able to do more than connect to a WiFi network. I've broken it down to a few
 sections and linked below so you don't have to take it all in at once:
 
-* [Extensible](#extensible)
-* [Runtime Configuration](#runtime-Configuration)
-* [Persisted](#persisted)
-* [Access-Point Mode Support](#access-point-mode-support)
-* [Network Event Subscriptions](#network-event-subscriptions)
-* [WiFi Network Prioritization](#wifi-network-prioritization)
-* [Bonus - Nerves Pack](#bonus-nerves-pack)
+- [Extensible](#extensible)
+- [Runtime Configuration](#runtime-Configuration)
+- [Persisted](#persisted)
+- [Access-Point Mode Support](#access-point-mode-support)
+- [Network Event Subscriptions](#network-event-subscriptions)
+- [WiFi Network Prioritization](#wifi-network-prioritization)
+- [Bonus - Nerves Pack](#bonus-nerves-pack)
 
 🍻
 
@@ -78,7 +78,7 @@ sections and linked below so you don't have to take it all in at once:
 As stated earlier, `vintage_net` is based on "old school" linux utilities and
 designed so that you can replace most of those utilities with your own should
 you so desire. Have your own implementation of `ip`? Use it. Have a different
-`ifup`/`ifdown` requirement?  Ya, you can change that out. You wrote a custom
+`ifup`/`ifdown` requirement? Ya, you can change that out. You wrote a custom
 Unix domain socket for C to Elixir communication? Drop it in!
 
 In fact, you can also even change what host that is pinged to check that
@@ -94,7 +94,7 @@ documentation.
 [`WiFi`](https://hexdocs.pm/vintage_net_wifi),
 [`Ethernet`](https://hexdocs.pm/vintage_net_ethernet), and
 [`Direct`](https://hexdocs.pm/vintage_net_direct) (i.e things like `USB Gadget`)
-right out of the box. 
+right out of the box.
 The design is modular and separated into their own libraries so you can include
 only what you need by adding it as a dependency:
 
@@ -146,7 +146,7 @@ VintageNet.configure("wlan0", config)
 
 👏 dust your hands off, cause that's it.
 
-One big thing to note here is that configuration is a *total replacement* and
+One big thing to note here is that configuration is a _total replacement_ and
 doesn't add to existing configuration. The code above is the final config
 result. If you need to _add_ to your config, simply fetch it first, add your
 network, then apply:
@@ -184,7 +184,7 @@ to be for this.
 
 Sometimes you may want a device to broadcast a network instead of connect to a
 network, or in other words, turn it into and Access Point. Well `VintageNet` has
-you covered!  There is a bit of configuration, but it would look something like
+you covered! There is a bit of configuration, but it would look something like
 this:
 
 ```elixir
@@ -321,7 +321,7 @@ For new to Nerves/Embedded, it could be a hurdle.
 In the past, this was aided with `nerves_init_gadget` which was a compilation of
 all the _typical_ pieces needed to make a firmware, install, and get to an iex
 prompt within a few minutes. However, `VintageNet` is totally incompatible with
-`nerves_init_gadget` ...  so I created a new one called `NervesPack`! 🎉
+`nerves_init_gadget` ... so I created a new one called `NervesPack`! 🎉
 
 By adding `nerves_pack` as a dependency, you'll get all these benefits plus
 pre-configured SSH, SFTP, mDNS, and all supported interfaces for your device

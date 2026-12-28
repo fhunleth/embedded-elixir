@@ -33,21 +33,21 @@ Upcoming Nerves talks and training:
 
 [Elixir with Love][ElixirWithLove] - Providence, RI, November 10, 2017
 
-* Functional Full-Stack Systems with Elixir, Phoenix, Nerves, and Elm - Greg Mefford
+- Functional Full-Stack Systems with Elixir, Phoenix, Nerves, and Elm - Greg Mefford
 
 [ElixirConfMX 2017][ElixirConfMX] - Mexico City, November 18, 2017
 
-* Keynote - Justin Schneck
-* Nerves Training - Ricardo Echavarría
+- Keynote - Justin Schneck
+- Nerves Training - Ricardo Echavarría
 
 [Lonestar ElixirConf][Lonestar] - Austin, TX, February 22-24, 2018
 
-* Keynote - Tim Mecklem
-* Nerves Training - Greg Mefford
+- Keynote - Tim Mecklem
+- Nerves Training - Greg Mefford
 
 [ElixirConfEU 2018][ElixirConfEU] - Warsaw, April 18th, 2018
 
-* Nerves Training - Frank Hunleth
+- Nerves Training - Frank Hunleth
 
 Lastly, if I've missed anything, please let me know either here or on the [elixir-lang Slack][elixir-lang slack].
 

@@ -7,7 +7,7 @@ tags: ["nerves", "sqlite", "ecto"]
 ---
 
 One of the most common questions we answer in the Nerves help channels is how to
-store persistant data across reboots.  Since the file system is read-only, the
+store persistant data across reboots. Since the file system is read-only, the
 normal avenues usually will not work with Nerves.
 
 There are several solutions that have yielded varying levels of success accross
@@ -16,23 +16,24 @@ options:
 
 <!--more-->
 
-* Key-Value storage such as the ever popular [Persistant Storage](https://github.com/cellulose/persistent_storage)
-  * PROS: Super easy setup. Simple API.
-  * CONS: May be too simple. No migrations, File size may be an issue.
+- Key-Value storage such as the ever popular [Persistant Storage](https://github.com/cellulose/persistent_storage)
+  - PROS: Super easy setup. Simple API.
+  - CONS: May be too simple. No migrations, File size may be an issue.
 
-* DETS or Mnesia
-  * PROS: Built into Erlang. Easy setup. Distributed.
-  * CONS: No migration system. Can be difficult to maintain.
+- DETS or Mnesia
+  - PROS: Built into Erlang. Easy setup. Distributed.
+  - CONS: No migration system. Can be difficult to maintain.
 
-* Full Databases such as PostgreSQL or MongoDB
-  * PROS: Ecto adapters make these relatively easy, multi user, etc.
-  * CONS: Require a large setup on Nerves - Custom system, configs, setup etc.
+- Full Databases such as PostgreSQL or MongoDB
+  - PROS: Ecto adapters make these relatively easy, multi user, etc.
+  - CONS: Require a large setup on Nerves - Custom system, configs, setup etc.
 
 And depending on your use case, one or more of those might be more useful to
-you.  But I've found in many cases a simple, local, non-clustered database is
+you. But I've found in many cases a simple, local, non-clustered database is
 the perfect data storage mechanism for an embedded system like Nerves.
 
 ## Application setup
+
 Let's walk through a quick example app to get us up and running with Nerves and
 Ecto + SQLite3.
 
@@ -62,6 +63,7 @@ children = [
 ```
 
 Then, open up our `config.exs` file to configure Ecto and our new adapter.
+
 ```elixir
 config :hello_db, HelloDb.Repo,
   adapter: Sqlite.Ecto2,
@@ -76,18 +78,20 @@ If you've used phoenix, before this will be straight-forward.
 that will house our database. We sort it by env for standard testing purposes.
 
 Now if we do a
+
 ```elixir
 mix deps.get
 iex -S mix
 ```
 
 You'll notice that in the root of your project you will have a `dev.sqlite3`
-file.  The keen eye will notice that when deployed to our Nerves device, SQLite
+file. The keen eye will notice that when deployed to our Nerves device, SQLite
 will not be allowed to write to that directory because of the read-only
 filesystem.
 
 That is relatively easy to solve. Back in our `config.exs` file uncomment this
 line:
+
 ```
 # import_config "#{Mix.Project.config[:target]}.exs"
 ```
@@ -102,14 +106,15 @@ config :hello_db, HelloDb.Repo,
 
 config :hello_db, ecto_repos: [HelloDb.Repo]
 ```
+
 Notice the only thing we changed was the `database` field. This means that when
 deployed our database will be written to the read+write application data
 partition of Nerves.
 
-
 ## Database Setup
+
 Great! Now we have an embedded database! But it will need to be setup before
-runtime won't it?  If you come from Phoenix, you know about all of Ecto's cool
+runtime won't it? If you come from Phoenix, you know about all of Ecto's cool
 Mix Tasks. So lets do that.
 
 ```
@@ -128,7 +133,7 @@ Unfortunately this won't work. The Ecto tasks rely on things that just aren't
 available in our Nerves release. So we will have to implement them a little bit
 manually.
 
-First make sure we have a migration.  `mix ecto.gen.migration add_some_stuff`
+First make sure we have a migration. `mix ecto.gen.migration add_some_stuff`
 Edit this file accordingly. (leaving it empty is fine too.)
 
 In our `application.ex` file again let's add some functionality.
@@ -183,7 +188,6 @@ defp migrate_repo!(repo) do
 end
 ```
 
-
 We can break that down a bit here:
 
 The `setup_repo!/1` was derived from the
@@ -197,7 +201,7 @@ run the migrations, and finally restart everything. Luckily `Mix.Ecto` is
 available for us that does much of the hard work for us.
 
 And there we have it, Your SQLite repo will be setup and migrated at application
-startup.  Obviously this is a little bit more config than your average Elixir or
+startup. Obviously this is a little bit more config than your average Elixir or
 even Phoenix set up, but it's all fairly straight forward. Hopefully this gives
 a good jumping-off point to storing data on a Nerves project.
 
@@ -207,10 +211,10 @@ Obviously, we didn't cover all the details that you'd need to think about when
 setting up a database on your embedded device. Here are a few more things to
 consider.
 
-* If you plan on having migrations, what will you do about failed migrations?
+- If you plan on having migrations, what will you do about failed migrations?
 
-* When and how do you drop the database/repo if at all?
+- When and how do you drop the database/repo if at all?
 
-* Should migrations _always_ be run? Maybe you want to hook into OTA updates,
+- Should migrations _always_ be run? Maybe you want to hook into OTA updates,
   and only run them on an update. (With the above code, hey would be run on
   every boot.)

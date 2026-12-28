@@ -120,7 +120,6 @@ readily available to modify it. Since you'll be tempted to provision secret key
 material in the U-Boot environment block, please review the security
 ramifications of that decision before doing so.
 
-
 [nerves_init_gadget]: https://github.com/nerves-project/nerves_init_gadget
 [rpi3_erlinit]: https://github.com/nerves-project/nerves_system_rpi3/blob/main/rootfs_overlay/etc/erlinit.config
 [boardid]: https://github.com/fhunleth/boardid

@@ -28,19 +28,19 @@ on but are unsure of how to do this right now.
 This will be one way to accomplish what you are after. I will outline basic
 steps below:
 
-1) write code
+1. write code
 
-2) `mix firmware`
+2. `mix firmware`
 
-3) `mix firmware.burn` or `mix firmware.push`
+3. `mix firmware.burn` or `mix firmware.push`
 
-4) (only if used `firmware.burn`) insert SDCard + power
+4. (only if used `firmware.burn`) insert SDCard + power
 
-5) (only if used `firmware.push`) wait for reboot
+5. (only if used `firmware.push`) wait for reboot
 
-6) test changes
+6. test changes
 
-7) back to step 1
+7. back to step 1
 
 ### Pros to the "intuitive" solution
 
@@ -58,48 +58,48 @@ reboot. No complexity added to code.
 
 ### Cons to the "intuitive" solution
 
-1) it could be quicker.
+1. it could be quicker.
 
 2 minutes seems fast to push an update, until you are in a position where you
 are doing tons of iteration. Waiting 2 minutes to test out a one line change is
 a ton of time spent waiting. [Relevant XKCD Comic](https://xkcd.com/303/).
 
-2) it's inefficient.
+2. it's inefficient.
 
 You only changed one line? why should you have to wait for an entire update
 _AND_ a reboot for that?
 
 ## Solution 2: The "Raspbian" Solution
 
-This is another common way to bootstrap an application or feature.  Basically,
+This is another common way to bootstrap an application or feature. Basically,
 you spin up a version of
 [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) or similar distro
 on your device such as plain [Debian on Beagle based
-boards](https://beagleboard.org/latest-images).  I'll outline the steps to this
+boards](https://beagleboard.org/latest-images). I'll outline the steps to this
 one:
 
-1) Install OS.
+1. Install OS.
 
-2) Connect to OS via ssh, keyboard+mouse, UART etc.
+2. Connect to OS via ssh, keyboard+mouse, UART etc.
 
-3) configure/update OS (one time only if you keep the SDCard handy).
+3. configure/update OS (one time only if you keep the SDCard handy).
 
-4) get code onto OS.
+4. get code onto OS.
 
-5) edit code.
+5. edit code.
 
-6) test code.
+6. test code.
 
-7) back to step 5.
+7. back to step 5.
 
 ### Pros of the "Raspbian" Solution
 
-1) After initial setup it can be quick
+1. After initial setup it can be quick
 
 After you've got your OS up and running and configured, iteration is pretty
 fast, as long as you can make changes quickly.
 
-2) It's good for testing hardware
+2. It's good for testing hardware
 
 A lot of sensors/hats/hardware has libraries that expect you to be using the
 standard OS for your device. Libraries are often written in languages such as
@@ -109,14 +109,14 @@ dependencies might be needed for Nerves.
 
 ### Cons of the "Raspbian" Solution
 
-1) It's awkward to setup
+1. It's awkward to setup
 
 Getting up and running can be easy, but bloated OS makes it take a long time,
 you need to know OS tools to get connected.
 
-2) It's awkward to use
+2. It's awkward to use
 
-Even after getting up and running, using this solution is hard.  You need to be
+Even after getting up and running, using this solution is hard. You need to be
 connected directly to the device, to write code and test it. Most of these
 devices aren't quite powerful enough to run a web browser, or you aren't using
 a desktop environment at all, so you need a way of reading docs on a different
@@ -130,51 +130,51 @@ Since Nerves is built on top of Erlang and OTP, we have the ability to get the
 best of both worlds. By design Erlang has the following built into the
 language:
 
-* Hot code reloading
-* Remote code loading
+- Hot code reloading
+- Remote code loading
 
 This solves both of the issues with the "intuitive" solution. Code can be
 reloaded in real time without pushing a new update, and without a reboot. Your
-iteration is now only limited to how fast it can be tested.  I'll outline the
+iteration is now only limited to how fast it can be tested. I'll outline the
 steps to this one:
 
-1) build/push firmware. Same as steps 1-3 of the "Intuitive" solution.
+1. build/push firmware. Same as steps 1-3 of the "Intuitive" solution.
    but it only needs to be done once.
 
-2) Edit code.
+2. Edit code.
 
-3) load code.
+3. load code.
 
-4) test code.
+4. test code.
 
-5) back to step 2.
+5. back to step 2.
 
 ### Pros of the "Erlang" Solution
 
-1) It's Instant
+1. It's Instant
 
 Code can be reloaded and tested as fast as you can type it. (well almost)
 Reloading an OTP app takes about 3 seconds for my machine.
 
-2) It keeps you on the "host" machine as much as possible
+2. It keeps you on the "host" machine as much as possible
 
 When implemented properly, you will be pressed to find a reason to actually
 connect directly to your device to investigate things.
 
 ### Cons of the "Erlang" Solution
 
-1) It's more complex than other solutions
+1. It's more complex than other solutions
 
 This solution requires you to actively write code in a way that can work this
 way. It's not that bad once you get the hang of it.
 
-2) It's not compatible with all libraries.
+2. It's not compatible with all libraries.
 
 Since it requires code to be written in a particular way, this solution has
 some issues working with some libraries. This turns out to not really be a huge
 problem in practice however.
 
-3) It only works for Erlang/Elixir code.
+3. It only works for Erlang/Elixir code.
 
 This solution will not work for data that winds up in the `priv` directory,
 such as C ports/nifs, eex templates, etc.
@@ -182,7 +182,7 @@ such as C ports/nifs, eex templates, etc.
 ## Implementing the "Erlang" Solution
 
 Implementing this solution isn't as simple as adding a dependency. It requires
-you to write your code in a way that is compatible.  I'm assuming you already
+you to write your code in a way that is compatible. I'm assuming you already
 have an application scaffolded with `mix nerves.new` and it already has
 `nerves_init_gadget` configured and working properly.
 

@@ -90,7 +90,7 @@ asdf global elixir 1.15.6-otp-26
 The Nerves Project currently builds ERTS (Erlang Run Time System) into the
 officially-supported systems. The build tools will throw an error if the host
 machine's OTP version doesn't match the version built into the system for your
-target.  This is done to ensure you can develop your application on your host
+target. This is done to ensure you can develop your application on your host
 machine, then push to your embedded device and everything will work as expected.
 This is where a version manager really comes in handy. Instead of sifting thru
 `.deb` files, or trying to install a newer or older version of OTP using your

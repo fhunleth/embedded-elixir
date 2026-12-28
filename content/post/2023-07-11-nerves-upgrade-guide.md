@@ -43,6 +43,7 @@ System dependency (the build platform for the target). See the [Nerves Targets
 document].
 
 As an example, if your target device is [Raspberry Pi 4]:
+
 - Mix Target: `rpi4`
 - Nerves System: [nerves_system_rpi4][nerves_system_rpi4 package]
 
@@ -178,7 +179,6 @@ Also the Nerves project template has been updated to generate appropreate
 
 https://github.com/nerves-project/nerves_bootstrap/pull/273/files
 
-
 [VM args]: https://elixir-lang.org/getting-started/mix-otp/config-and-releases.html#vm-args
 
 ## Delete old artifacts optionally
@@ -202,4 +202,3 @@ If you need any help or you are willing to help others, we have [Nerves communit
 
 Also if you find any problems, please try sending Github issues and Pull
 Requests to [Nerves Project repositories](https://github.com/nerves-project).
-

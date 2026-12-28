@@ -76,21 +76,21 @@ Upcoming Nerves talks and training:
 
 [CodeMash][codemash] - Sandusky, Ohio, January 9-12, 2018
 
-* Building an Artificial Pancreas - Tim Mecklem
+- Building an Artificial Pancreas - Tim Mecklem
 
 [Lonestar ElixirConf][Lonestar] - Austin, TX, February 22-24, 2018
 
-* Keynote - Tim Mecklem
-* Customize your Car: An Adventure in Using Elixir and Nerves to Hack Your
+- Keynote - Tim Mecklem
+- Customize your Car: An Adventure in Using Elixir and Nerves to Hack Your
   Vehicle's Electronics Network - Brian Wankel
-* Nerves Training w/ Greg Mefford - Come build your own Nerves-based,
+- Nerves Training w/ Greg Mefford - Come build your own Nerves-based,
   WiFi-enabled camera based on the Raspberry Pi Zero W. There's still space left,
   but registration will close around the end of January, so don't delay if you're
   planning to sign up!
 
 [ElixirConfEU 2018][ElixirConfEU] - Warsaw, April 18th, 2018
 
-* Nerves Training w/ Frank Hunleth - I've created a new project for this one-day
+- Nerves Training w/ Frank Hunleth - I've created a new project for this one-day
   training class that includes the best parts of the popular ElixirConf 2017
   training in Seattle.
 
