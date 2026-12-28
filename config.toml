@@ -1,5 +1,5 @@
 baseurl = "https://embedded-elixir.com/"
-languageCode = "en-us"
+locale = "en-US"
 title = "Embedded Elixir"
 theme = "beautifulhugo"
 pygmentsUseClasses = true
